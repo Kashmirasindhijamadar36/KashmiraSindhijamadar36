@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blushora Beauty | Your Beauty, Your Bloom</title>
+<meta name="description" content="Blushora Beauty - demo multi-page beauty storefront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#e0749a;--rose-d:#c2557c;--blush:#fdecef;--cream:#fffaf6;--burg:#6d1f3a;--ink:#2f2328;--mut:#8a7780;--line:#f1dfe5;--ok:#1c8a4a;--sh:0 6px 18px rgba(109,31,58,.10);--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%;background:var(--blush)}
+a{color:inherit;text-decoration:none}ul{list-style:none}button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+h1,h2,h3,.big{font-family:var(--serif)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;color:var(--rose-d);font-weight:700}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:9px}
+.mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 4px rgba(194,85,124,.3));transition:transform .6s}
+.logo:hover .mark{transform:rotate(72deg)}
+.lt{display:flex;flex-direction:column;line-height:1}
+.lt b{font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.65rem;color:var(--burg);letter-spacing:.01em}
+.lt small{font-size:.6rem;letter-spacing:.62em;color:var(--rose-d);font-weight:600;margin-top:3px;padding-left:2px}
+.foot .lt b{color:#fff}.foot .lt small{color:#f3b4c8}
+
+.announce{background:var(--burg);color:#fff;text-align:center;font-size:.76rem;padding:6px 10px}
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:10px 4%;max-width:1200px;margin:0 auto}
+.search{display:flex;background:#f7f1f3;border-radius:12px;overflow:hidden;border:1px solid transparent}
+.search:focus-within{border-color:var(--rose);background:#fff}
+.search input{flex:1;border:0;background:none;padding:11px 14px;font-size:.92rem;outline:none;min-width:0}
+.search button{border:0;background:none;padding:0 14px;font-size:1rem}
+.icons{display:flex;gap:16px}
+.icons a,.icons button{background:none;border:0;color:inherit;font-size:.68rem;display:flex;flex-direction:column;align-items:center;position:relative}
+.icons span{font-size:1.3rem;line-height:1.2}
+.icons b{position:absolute;top:-4px;right:-8px;background:var(--rose);color:#fff;border-radius:10px;font-size:.62rem;padding:0 5px}
+.nav ul{display:flex;gap:26px;overflow-x:auto;white-space:nowrap;padding:0 4%;max-width:1200px;margin:0 auto;scrollbar-width:none}
+.nav a{display:block;padding:9px 0;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid transparent;color:var(--mut)}
+.nav a:hover,.nav a.act{color:var(--burg);border-color:var(--rose)}
+
+.page{display:none;animation:fade .35s}.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.phead{background:linear-gradient(120deg,var(--blush),#fff6f0);text-align:center;padding:40px 4%;border-bottom:1px solid var(--line)}
+.phead h1{font-size:2.2rem;color:var(--burg)}.phead p{color:var(--mut);max-width:560px;margin:6px auto 0}
+.crumb{font-size:.78rem;color:var(--mut);margin-bottom:6px}.crumb a{color:var(--rose-d)}
+
+.hero{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{position:relative;min-height:440px;display:flex;align-items:center;scroll-snap-align:start;overflow:hidden;background:var(--blush)}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,246,.96),rgba(255,250,246,.65) 50%,rgba(255,250,246,0))}
+.slide .txt{position:relative;z-index:2;max-width:540px;padding:40px 4% 40px max(4%,calc((100vw - 1200px)/2 + 4%))}
+.slide h1,.slide h2{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;color:var(--burg);margin:8px 0 12px}
+.slide p{margin-bottom:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--rose);color:#fff;border:2px solid var(--rose);padding:11px 26px;border-radius:30px;font-weight:600;font-size:.88rem;transition:.3s}
+.btn:hover{background:var(--burg);border-color:var(--burg);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--burg);border-color:var(--burg)}.btn.ghost:hover{background:var(--burg);color:#fff}
+.btn.light{background:#fff;color:var(--burg);border-color:#fff}.btn.light:hover{background:var(--burg);color:#fff}
+.hint{text-align:center;font-size:.72rem;color:var(--mut);padding:6px}
+
+.coupons{display:flex;gap:12px;overflow-x:auto;padding:16px 4%;max-width:1200px;margin:0 auto;scrollbar-width:none}
+.cp{flex:0 0 auto;border:1.5px dashed var(--rose);border-radius:12px;padding:8px 16px;background:var(--cream);font-size:.8rem;text-align:left}
+button.cp{font-size:.8rem}.cp b{display:block;color:var(--burg)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--cream);border-block:1px solid var(--line);padding:16px 4%;text-align:center;font-size:.8rem;margin-top:30px}
+.trust span{display:block;font-size:1.4rem}
+.values{display:grid;grid-template-columns:repeat(4,1fr);background:var(--blush)}
+.values div{text-align:center;padding:22px 8px;border-right:1px solid var(--line)}.values div:last-child{border:0}
+.values span{font-size:1.4rem;color:var(--rose)}.values h2{font-size:1.05rem;color:var(--burg)}.values p{font-size:.8rem}
+
+.sec{max-width:1200px;margin:0 auto;padding:38px 4% 6px}
+.ttl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ttl h2{font-size:1.6rem;color:var(--burg)}.ttl a{color:var(--rose-d);font-weight:600;font-size:.85rem}
+.circ{display:grid;grid-auto-flow:column;grid-auto-columns:88px;gap:18px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.circ a,.circ button{background:none;border:0;text-align:center;font-size:.78rem;font-weight:600;color:var(--ink)}
+.circ img,.circ i{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto 6px;border:3px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;font-style:normal;font-size:1.6rem;background:var(--blush);transition:.3s}
+.circ a:hover img,.circ button:hover i{border-color:var(--rose);transform:scale(1.06)}
+.ing{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ing button{border:0;border-radius:14px;padding:22px 10px;font-weight:700;color:var(--burg);background:var(--blush);transition:.3s;font-size:.9rem}
+.ing button:nth-child(2n){background:#fbe3ea}.ing button:nth-child(3n){background:#fff1ee}
+.ing button:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.ing small{display:block;font-weight:400;color:var(--mut)}
+
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,22%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--rose) var(--blush)}
+.row .card{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;transition:.3s}
+.card:hover{box-shadow:var(--sh);border-color:var(--rose)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:10px;transition:.4s}
+.card:hover img{transform:scale(1.02)}
+.wish{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--rose-d);font-size:1.1rem;box-shadow:var(--sh)}
+.wish.on,.wish:hover{background:var(--rose);color:#fff}
+.tag{position:absolute;top:16px;left:16px;z-index:2;background:var(--burg);color:#fff;font-size:.66rem;padding:1px 9px;border-radius:10px}
+.brand{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rose-d);font-weight:700}
+.card h3{font-size:.92rem;line-height:1.3;margin:2px 0 4px;min-height:2.6em;font-family:inherit;font-weight:600}
+.rate{display:inline-block;background:var(--ok);color:#fff;font-size:.72rem;font-weight:700;padding:0 7px;border-radius:6px;width:max-content}
+.rate small{font-weight:400;opacity:.85}
+.price{margin:6px 0 10px;font-size:.9rem}.price b{font-size:1.05rem}.price s{color:#9a8b92;font-size:.8rem}.price em{color:var(--ok);font-style:normal;font-weight:700;font-size:.76rem}
+.add{margin-top:auto;border:1.5px solid var(--rose);background:#fff;color:var(--rose-d);padding:9px;border-radius:12px;font-weight:600;transition:.3s}
+.add:hover{background:var(--rose);color:#fff}
+.empty{text-align:center;padding:40px 20px;color:var(--rose-d);font-weight:600;grid-column:1/-1}
+
+.tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--burg);padding:7px 16px;border-radius:22px;font-weight:600;font-size:.82rem;transition:.3s}
+.chip:hover,.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+select{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}
+.cnt{font-size:.82rem;color:var(--mut);margin-bottom:12px}
+
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.pd img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:var(--sh)}
+.pd h1{font-size:2rem;color:var(--burg);margin:6px 0}
+.pd .price{font-size:1.1rem;margin:12px 0}.pd .price b{font-size:1.7rem}
+.pd ul{margin:14px 0;padding-left:18px;list-style:disc;color:var(--mut)}
+.pd .btns{margin-top:18px}
+
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bt{border:1px solid var(--line);border-radius:18px;padding:28px 12px;text-align:center;background:linear-gradient(160deg,#fff,var(--blush));transition:.3s}
+.bt:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--rose)}
+.bt i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;margin:0 auto 10px;background:var(--rose);color:#fff;font:italic 700 1.5rem var(--serif)}
+.bt b{display:block;color:var(--burg)}.bt small{color:var(--mut)}
+.cpgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:10px}
+.cpgrid .cp{padding:18px;border-radius:16px}.cpgrid .cp b{font-size:1.2rem;font-family:var(--serif)}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover}
+.about p{margin-bottom:12px;color:#5b4a52}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;text-align:center}
+.stats div{background:var(--blush);border-radius:16px;padding:22px 8px}.stats b{display:block;font:700 1.8rem var(--serif);color:var(--burg)}.stats span{font-size:.8rem;color:var(--mut)}
+
+.form{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--sh)}
+.form label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 4px;color:var(--burg)}
+.form input,.form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.92rem;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--rose)}
+.form .btn{margin-top:16px;width:100%}
+.tabs{display:flex;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:12px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--burg);border-color:var(--rose)}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;max-width:1000px;margin:0 auto}
+.info div{background:var(--blush);border-radius:16px;padding:18px;margin-bottom:12px}.info b{color:var(--burg)}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--burg)}details p{margin-top:8px;color:#5b4a52}
+.lok{text-align:center;padding:14px 0 6px}.lok .tick{font-size:3.2rem;line-height:1}.lok h2{color:var(--ok);margin:8px 0 4px;font-size:1.7rem}.lok p{color:var(--mut);margin-bottom:16px;word-break:break-all}.lok .btns{justify-content:center}.lok .btn{width:auto;margin-top:0}
+.msg{font-size:.84rem;font-weight:600;min-height:1.2em;margin-top:10px}.msg.ok{color:var(--ok)}.msg.bad{color:#b3261e}
+
+.promo{margin:44px auto 0;max-width:1120px;width:92%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:38px 40px;border-radius:20px;color:#fff;background:linear-gradient(120deg,var(--burg),var(--rose-d) 55%,#f09ab5)}
+.promo .eyebrow{color:#ffd9e4}.promo h2{font-size:1.9rem;margin:4px 0 6px}
+.edit{display:grid;grid-template-columns:1fr 1fr;margin-top:50px;background:var(--blush)}
+.edit img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.edit blockquote{padding:40px 8%;display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:flex-start}
+.big{font-size:clamp(1.5rem,3vw,2.3rem);color:var(--burg);font-style:italic;line-height:1.3}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards3 figure{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cards3 blockquote{font-family:var(--serif);font-style:italic;color:var(--burg);font-size:1.1rem}
+.cards3 figcaption{margin-top:10px;font-size:.78rem;color:var(--mut)}.stars{color:#d4930d;letter-spacing:2px}
+
+.news{margin-top:44px;padding:42px 4%;background:var(--blush);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.news h2{font-size:1.7rem;color:var(--burg)}
+.news form{display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:260px;max-width:480px}
+.news input{flex:1;padding:12px 18px;border:1px solid var(--line);border-radius:30px;outline:none;min-width:0}
+.foot{background:var(--burg);color:#f6dbe4;padding:44px 4% 16px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:26px;max-width:1200px;margin:0 auto}
+.foot h3{color:#fff;font-size:1rem;margin-bottom:10px}.foot li{margin-bottom:6px;font-size:.88rem}.foot a:hover{color:#fff;text-decoration:underline}.foot p{font-size:.88rem;margin-top:8px}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);margin-top:28px!important;padding-top:14px;font-size:.78rem!important}
+
+.tabbar{display:none}
+.ov{position:fixed;inset:0;background:rgba(47,35,40,.5);z-index:90}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.drawer.open{transform:none}
+.dh,.df{padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.dh{border-bottom:1px solid var(--line)}.dh h2{color:var(--burg)}.dh button{border:0;background:none;font-size:1.3rem}
+.db{flex:1;overflow-y:auto;padding:12px 20px}.df{border-top:1px solid var(--line);flex-wrap:wrap;gap:8px}
+.ship{padding:12px 20px;background:var(--cream);font-size:.82rem;border-bottom:1px solid var(--line)}
+.prog{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--rose);transition:.4s}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:24px;height:24px;border-radius:50%;border:1px solid var(--rose);background:#fff;color:var(--rose-d)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,16px);background:var(--burg);color:#fff;padding:9px 20px;border-radius:24px;font-size:.86rem;opacity:0;pointer-events:none;transition:.3s;z-index:120}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1024px){.grid,.brands,.cpgrid{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:repeat(3,1fr)}.row{grid-auto-columns:minmax(180px,30%)}}
+@media(max-width:768px){
+  .bar{grid-template-columns:1fr auto}.search{grid-column:1/-1;order:3}
+  .icons a,.icons button{font-size:0}.icons span{font-size:1.4rem}.icons .hd{display:none}
+  .nav{display:none}.lt b{font-size:1.4rem}.mark{width:36px;height:36px}
+  .slide{min-height:400px}.slide::after{background:linear-gradient(180deg,rgba(255,250,246,.92),rgba(255,250,246,.55))}
+  .trust,.values,.stats,.cpgrid{grid-template-columns:repeat(2,1fr)}
+  .values div:nth-child(2){border-right:0}.values div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .ing{grid-template-columns:repeat(2,1fr)}
+  .grid,.brands{grid-template-columns:repeat(2,1fr)}.row{grid-auto-columns:minmax(160px,56%)}
+  .pd,.about,.contact,.edit,.cards3{grid-template-columns:1fr}.pd{gap:20px}
+  .promo{flex-direction:column;text-align:center;padding:30px 20px}
+  .news{flex-direction:column;align-items:stretch}.news form{max-width:none}
+  body{padding-bottom:64px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;padding:7px 0;font-size:.64rem;font-weight:600;background:none;border:0;color:var(--burg)}
+  .tabbar span{font-size:1.2rem;line-height:1.2}.toast{bottom:78px}
+  .cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6b0c8"/><stop offset="1" stop-color="#c2557c"/></linearGradient>
+<symbol id="bloom" viewBox="0 0 48 48"><g fill="url(#lg)" opacity=".92">
+<ellipse cx="24" cy="11" rx="6.2" ry="10"/><ellipse cx="24" cy="11" rx="6.2" ry="10" transform="rotate(72 24 24)"/><ellipse cx="24" cy="11" rx="6.2" ry="10" transform="rotate(144 24 24)"/><ellipse cx="24" cy="11" rx="6.2" ry="10" transform="rotate(216 24 24)"/><ellipse cx="24" cy="11" rx="6.2" ry="10" transform="rotate(288 24 24)"/></g>
+<circle cx="24" cy="24" r="6" fill="#6d1f3a"/><circle cx="24" cy="24" r="2.4" fill="#fde3ec"/></symbol></defs></svg>
+
+<div class="announce">Free shipping above ₹699 • Flat 20% off on your first bag • Free sample with every order</div>
+
+<div class="top">
+  <div class="bar">
+    <a class="logo" href="#/home" aria-label="Blushora Beauty home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bloom"/></svg><span class="lt"><b>Blushora</b><small>BEAUTY</small></span></a>
+    <form class="search" id="sf" role="search">
+      <label for="q" class="sr">Search products</label>
+      <input id="q" type="search" placeholder="Search serums, lipsticks, perfumes..." autocomplete="off">
+      <button type="submit" aria-label="Search">🔍</button>
+    </form>
+    <div class="icons">
+      <a class="hd" href="#/login" aria-label="Account"><span>👤</span><i id="acl" style="font-style:normal">Account</i></a>
+      <a class="hd" href="#/wishlist" aria-label="Wishlist"><span>♡</span>Wishlist<b id="wc">0</b></a>
+      <button type="button" class="ob" aria-label="Open shopping bag"><span>🛍</span>Bag<b id="bc">0</b></button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Main navigation"><ul>
+    <li><a href="#/home" data-p="home">Home</a></li><li><a href="#/shop/makeup" data-p="shop/makeup">Makeup</a></li><li><a href="#/shop/skincare" data-p="shop/skincare">Skincare</a></li><li><a href="#/shop/haircare" data-p="shop/haircare">Haircare</a></li><li><a href="#/shop/fragrance" data-p="shop/fragrance">Fragrance</a></li><li><a href="#/brands" data-p="brands">Brands</a></li><li><a href="#/shop/all" data-p="shop/all">Bestsellers</a></li><li><a href="#/offers" data-p="offers">Offers</a></li><li><a href="#/about" data-p="about">About</a></li><li><a href="#/contact" data-p="contact">Contact</a></li>
+  </ul></nav>
+</div>
+
+<main>
+<!-- HOME -->
+<div class="page" data-page="home">
+  <section class="hero" aria-label="Featured banners">
+    <div class="slide"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=75" alt="Pink lipsticks and makeup arranged on a blush backdrop">
+      <div class="txt"><p class="eyebrow">New Season Collection</p><h1>Find Your Glow.<br>Feel Your Bloom.</h1>
+        <p>Blushora Beauty brings together gentle skincare, expressive makeup, nourishing haircare and signature fragrances, curated to celebrate the beauty that is already yours.</p>
+        <div class="btns"><a class="btn" href="#/shop/all">Shop Now</a><a class="btn ghost" href="#/shop/makeup">Explore Collection</a></div></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1600&q=75" alt="Skincare serum bottle with dropper on a soft pink background">
+      <div class="txt"><p class="eyebrow">Skin First</p><h2>Serums for Every Skin Story</h2><p>Glow, hydration, clarity and sun care, all in one place.</p><div class="btns"><a class="btn" href="#/shop/skincare">Shop Skincare</a></div></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=75" alt="Elegant perfume bottle on a pink surface">
+      <div class="txt"><p class="eyebrow">Signature Scents</p><h2>Wear Your Bloom</h2><p>Fresh florals and warm ambers, up to 40% off.</p><div class="btns"><a class="btn" href="#/shop/fragrance">Shop Fragrance</a></div></div></div>
+  </section>
+  <p class="hint">Swipe for more offers →</p>
+  <div class="coupons" aria-label="Offers"><div class="cp"><b>BLOOM20</b>Extra 20% off (demo)</div><div class="cp"><b>FIRSTBAG</b>Flat 20% off first order</div><div class="cp"><b>FREESHIP</b>Free shipping above ₹699</div><div class="cp"><b>GIFTME</b>Free sample on every order</div></div>
+  <section class="values" aria-label="Brand values">
+    <div><span>✿</span><h2>Beauty</h2><p>Curated with care</p></div><div><span>♛</span><h2>Confidence</h2><p>Wear it boldly</p></div>
+    <div><span>♡</span><h2>Self-Love</h2><p>Rituals that nurture</p></div><div><span>✧</span><h2>Your Glow</h2><p>Radiance, your way</p></div>
+  </section>
+  <section class="sec"><div class="ttl"><h2>Shop by Category</h2><a href="#/shop/all">View all</a></div>
+    <div class="circ">
+      <a href="#/shop/makeup"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=300&q=70" alt="Face makeup palette and brushes" loading="lazy">Face Makeup</a>
+      <a href="#/shop/makeup" data-q="lipstick"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=300&q=70" alt="Row of lipsticks in rose shades" loading="lazy">Lipsticks</a>
+      <a href="#/shop/makeup" data-q="eye"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=300&q=70" alt="Eye makeup brushes and eyeshadow" loading="lazy">Eyes</a>
+      <a href="#/shop/skincare"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=300&q=70" alt="Skincare serum bottle" loading="lazy">Skincare</a>
+      <a href="#/shop/haircare"><img id="hcCat" src="" alt="Haircare products" loading="lazy">Haircare</a>
+      <a href="#/shop/fragrance"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=300&q=70" alt="Elegant perfume bottle" loading="lazy">Fragrance</a>
+    </div></section>
+  <section class="sec"><div class="ttl"><h2>Shop by Concern</h2></div>
+    <div class="circ">
+      <a href="#/shop/skincare" data-q="glow"><i>✨</i>Glow</a><a href="#/shop/skincare" data-q="hydration"><i>💧</i>Hydration</a><a href="#/shop/skincare" data-q="acne"><i>🌿</i>Acne &amp; Oil</a>
+      <a href="#/shop/skincare" data-q="sun"><i>☀️</i>Sun Care</a><a href="#/shop/skincare" data-q="antiage"><i>🌸</i>Anti-Ageing</a><a href="#/shop/haircare" data-q="hair"><i>💆</i>Hair Fall</a>
+    </div></section>
+  <section class="sec"><div class="ttl"><h2>Shop by Ingredient</h2></div>
+    <div class="ing">
+      <button type="button" data-go="shop/all" data-q="vitamin c">Vitamin C<small>Brightening</small></button><button type="button" data-go="shop/all" data-q="niacinamide">Niacinamide<small>Clarity</small></button>
+      <button type="button" data-go="shop/all" data-q="hyaluronic">Hyaluronic<small>Deep hydration</small></button><button type="button" data-go="shop/all" data-q="rose">Rose<small>Soft and calming</small></button>
+    </div></section>
+  <section class="sec"><div class="ttl"><h2>Bestsellers</h2><a href="#/shop/all">View all</a></div>
+    <p class="cnt">Sample products, prices and ratings, for demonstration only.</p><div class="row" data-l="b"></div></section>
+  <section class="promo"><div><p class="eyebrow">Limited Time Offer</p><h2>The Bloom Sale: Up to 40% Off</h2><p>Use code <strong>BLOOM20</strong> for an extra 20% off (demo offer).</p></div><a class="btn light" href="#/offers">Grab the Deals</a></section>
+  <section class="sec"><div class="ttl"><h2>Makeup</h2><a href="#/shop/makeup">View all</a></div><div class="row" data-l="makeup"></div></section>
+  <section class="sec"><div class="ttl"><h2>Skincare</h2><a href="#/shop/skincare">View all</a></div><div class="row" data-l="skincare"></div></section>
+  <section class="sec"><div class="ttl"><h2>Haircare</h2><a href="#/shop/haircare">View all</a></div><div class="row" data-l="haircare"></div></section>
+  <section class="sec"><div class="ttl"><h2>Fragrance</h2><a href="#/shop/fragrance">View all</a></div><div class="row" data-l="fragrance"></div></section>
+  <section class="trust" aria-label="Our promises"><div><span>🐰</span>Cruelty-free</div><div><span>🧪</span>Dermat-tested</div><div><span>🚚</span>Free shipping ₹699+</div><div><span>↩</span>Easy returns</div></section>
+  <section class="edit" aria-label="Beauty editorial">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=75" alt="Editorial close-up of makeup brushes and pink powder" loading="lazy">
+    <blockquote><p class="eyebrow">The Editorial</p><p class="big">“Makeup is an art. You are the masterpiece.”</p><a class="btn" href="#/shop/makeup">Discover the Art of Makeup</a></blockquote></section>
+  <section class="sec"><div class="ttl"><h2>New Arrivals</h2></div><div class="row" data-l="n"></div></section>
+  <section class="sec"><div class="ttl"><h2>Loved by Our Community</h2></div><div class="cards3">
+    <figure><p class="stars">★★★★★</p><blockquote>“My skin looks calmer and brighter in two weeks.”</blockquote><figcaption>Sample review · Ananya, Pune</figcaption></figure>
+    <figure><p class="stars">★★★★★</p><blockquote>“The lipstick shade is exactly what I wanted.”</blockquote><figcaption>Sample review · Riya, Mumbai</figcaption></figure>
+    <figure><p class="stars">★★★★☆</p><blockquote>“Lovely perfume, and it lasts all day.”</blockquote><figcaption>Sample review · Sneha, Delhi</figcaption></figure></div></section>
+  <section class="sec"><div class="ttl"><h2>Beauty Inspiration</h2></div><div class="cards3">
+    <figure><blockquote>“Your glow is your own. Never let the world dim it.”</blockquote></figure>
+    <figure><blockquote>“A little lipstick, a little confidence, a lot of you.”</blockquote></figure>
+    <figure><blockquote>“Beauty begins with you.”</blockquote></figure></div></section>
+</div>
+
+<!-- SHOP -->
+<div class="page" data-page="shop">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / Shop</p><h1 id="shopTitle">Shop All</h1><p>Sample products, prices and ratings for demonstration only.</p></div>
+  <section class="sec">
+    <div class="tools"><div class="chips" id="catChips">
+      <a class="chip" href="#/shop/all" data-c="all">All</a><a class="chip" href="#/shop/makeup" data-c="makeup">Makeup</a><a class="chip" href="#/shop/skincare" data-c="skincare">Skincare</a><a class="chip" href="#/shop/haircare" data-c="haircare">Haircare</a><a class="chip" href="#/shop/fragrance" data-c="fragrance">Fragrance</a></div>
+      <label class="sr" for="sort">Sort products</label>
+      <select id="sort"><option value="pop">Popularity</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="rt">Top Rated</option><option value="dc">Biggest Discount</option></select></div>
+    <p class="cnt" id="shopCnt"></p><div class="grid" id="shopGrid"></div></section>
+</div>
+
+<!-- PRODUCT -->
+<div class="page" data-page="product"><section class="sec" id="prod"></section></div>
+
+<!-- WISHLIST -->
+<div class="page" data-page="wishlist">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / Wishlist</p><h1>Your Wishlist</h1><p>Tap the heart on any product to save it here.</p></div>
+  <section class="sec"><div class="grid" id="wishGrid"></div></section>
+</div>
+
+<!-- BRANDS -->
+<div class="page" data-page="brands">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / Brands</p><h1>Our Brands</h1><p>Eight original demo brands, from gentle skincare to bold makeup. Tap a brand to see its products.</p></div>
+  <section class="sec"><div class="brands" id="brandGrid"></div></section>
+</div>
+
+<!-- OFFERS -->
+<div class="page" data-page="offers">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / Offers</p><h1>The Bloom Sale</h1><p>Up to 40% off. Coupon codes are for demonstration only.</p></div>
+  <section class="sec"><div class="cpgrid">
+    <button type="button" class="cp" data-copy="BLOOM20"><b>BLOOM20</b>Extra 20% off. Tap to copy</button><button type="button" class="cp" data-copy="FIRSTBAG"><b>FIRSTBAG</b>Flat 20% off first order</button>
+    <button type="button" class="cp" data-copy="FREESHIP"><b>FREESHIP</b>Free shipping above ₹699</button><button type="button" class="cp" data-copy="GIFTME"><b>GIFTME</b>Free sample every order</button></div>
+    <div class="ttl" style="margin-top:26px"><h2>Top Deals (37% off and above)</h2></div><div class="grid" id="offerGrid"></div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" data-page="about">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / About</p><h1>Our Story</h1><p>Your Beauty, Your Bloom.</p></div>
+  <section class="sec"><div class="about">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=75" alt="Makeup brushes and pink powder in soft light" loading="lazy">
+    <div><p class="eyebrow">Who we are</p><h2 style="font-size:1.9rem;color:var(--burg);margin:6px 0 12px">Beauty that feels like you</h2>
+      <p>Blushora Beauty is a demonstration storefront created as a BSc Computer Science mini project. It imagines a beauty store where skincare, makeup, haircare and fragrance live together in one calm, elegant place.</p>
+      <p>Everything here, from the brands to the prices and reviews, is sample content made to show how a modern shopping experience is built with HTML, CSS and JavaScript.</p>
+      <div class="btns"><a class="btn" href="#/shop/all">Start Shopping</a><a class="btn ghost" href="#/contact">Contact Us</a></div></div></div>
+    <div class="stats"><div><b>8</b><span>Demo brands</span></div><div><b>24</b><span>Sample products</span></div><div><b>10</b><span>Pages</span></div><div><b>100%</b><span>Made with love</span></div></div></section>
+</div>
+
+<!-- CONTACT + FAQ -->
+<div class="page" data-page="contact">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / Contact</p><h1>Contact Us</h1><p>We would love to hear from you. (Demo form: nothing is sent.)</p></div>
+  <section class="sec"><div class="contact">
+    <div class="info"><div><b>📍 Visit</b><br>Blushora Studio, Demo Street, Pune</div><div><b>✉ Email</b><br>hello@blushora-demo.example</div><div><b>☎ Phone</b><br>+91 00000 00000 (sample)</div><div><b>⏰ Hours</b><br>Mon to Sat, 10am to 7pm</div></div>
+    <form class="form" id="cf" novalidate><label for="cn">Your name</label><input id="cn" required><label for="ce">Email</label><input id="ce" type="email" required>
+      <label for="cm">Message</label><textarea id="cm" rows="4" required></textarea><button type="submit" class="btn">Send Message</button><p class="msg" id="cmsg" role="status" aria-live="polite"></p></form></div>
+    <div class="ttl" style="margin-top:44px"><h2>Frequently Asked Questions</h2></div>
+    <details><summary>How long does delivery take?</summary><p>Demo answer: orders usually arrive in 3 to 5 working days.</p></details>
+    <details><summary>Can I return a product?</summary><p>Demo answer: unopened products can be returned within 7 days.</p></details>
+    <details><summary>Are the products real?</summary><p>No. This is a demo site, so all products, prices and ratings are sample content.</p></details>
+    <details><summary>How do I use a coupon?</summary><p>Visit the Offers page and copy a code. Coupons are for demonstration only.</p></details></section>
+</div>
+
+<!-- LOGIN -->
+<div class="page" data-page="login">
+  <div class="phead"><p class="crumb"><a href="#/home">Home</a> / Account</p><h1>My Account</h1><p>Demo only: nothing is saved or sent anywhere.</p></div>
+  <section class="sec"><div class="form">
+    <div class="tabs"><button type="button" class="on" data-tab="in">Login</button><button type="button" data-tab="up">Register</button></div>
+    <form id="lf" novalidate><label for="le">Email</label><input id="le" type="email" required><label for="lp">Password</label><input id="lp" type="password" required minlength="6">
+      <div id="nm" hidden><label for="ln">Full name</label><input id="ln"></div><button type="submit" class="btn" id="lb">Login</button><p class="msg" id="lmsg" role="status" aria-live="polite"></p></form>
+    <div class="lok" id="lok" hidden><div class="tick">✅</div><h2 id="lh">Login successful!</h2><p id="lwho"></p>
+      <div class="btns"><a class="btn" href="#/shop/all">Continue Shopping</a><button type="button" class="btn ghost" id="lout">Logout</button></div></div></div></section>
+</div>
+
+<section class="news" id="news"><div><h2>Join the Bloom Club</h2><p>Register for early access to launches, beauty tips and exclusive offers.</p></div>
+  <form id="nf" novalidate><label for="em" class="sr">Email address</label><input id="em" type="email" placeholder="Enter your email address" required>
+    <button type="submit" class="btn">Subscribe</button><p class="msg" id="nmsg" role="status" aria-live="polite" style="width:100%"></p></form></section>
+</main>
+
+<footer class="foot"><div class="cols">
+  <div><a class="logo" href="#/home" aria-label="Blushora Beauty home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#bloom"/></svg><span class="lt"><b>Blushora</b><small>BEAUTY</small></span></a><p>Your Beauty, Your Bloom. A demonstration storefront created as a BSc Computer Science mini project.</p></div>
+  <div><h3>About Us</h3><ul><li><a href="#/about">Our Story</a></li><li><a href="#/brands">Our Brands</a></li><li><a href="#/offers">Offers</a></li><li><a href="#news">Bloom Club</a></li></ul></div>
+  <div><h3>Customer Support</h3><ul><li><a href="#/contact">Contact Us</a></li><li><a href="#/contact">FAQs</a></li><li><a href="#/login">My Account</a></li><li><a href="#/wishlist">Wishlist</a></li></ul></div>
+  <div><h3>Categories</h3><ul><li><a href="#/shop/makeup">Makeup</a></li><li><a href="#/shop/skincare">Skincare</a></li><li><a href="#/shop/haircare">Haircare</a></li><li><a href="#/shop/fragrance">Fragrance</a></li></ul></div>
+  <div><h3>Follow Us</h3><ul><li><a href="#/contact">Instagram</a></li><li><a href="#/contact">Facebook</a></li><li><a href="#/contact">YouTube</a></li><li><a href="#/contact">Pinterest</a></li></ul></div>
+</div><p class="copy">© 2026 Blushora Beauty. All rights reserved. Demo website: products, prices and ratings are sample content.</p></footer>
+
+<nav class="tabbar" aria-label="App tabs">
+  <a href="#/home"><span>🏠</span>Home</a><a href="#/shop/all"><span>▦</span>Shop</a><a href="#/offers"><span>％</span>Offers</a><a href="#/wishlist"><span>♡</span>Wishlist</a>
+  <button type="button" class="ob"><span>🛍</span>Bag</button>
+</nav>
+
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="dr" aria-label="Shopping bag" aria-hidden="true">
+  <div class="dh"><h2>Your Bag</h2><button type="button" id="cb" aria-label="Close bag">✕</button></div>
+  <div class="ship"><span id="shipTxt"></span><div class="prog"><i id="pg"></i></div></div>
+  <div class="db" id="bi"></div>
+  <div class="df"><p>Total: <b id="bt">₹0</b></p><button type="button" class="btn" id="co">Checkout (demo)</button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const IM={lip:"1586495777744-4413f21062fa",face:"1522335789203-aabd1fc54bc9",eye:"1512496015851-a90fb38ba796",pal:"1596462502278-27bfdc403348",ser:"1556228720-195a672e8a03",cr:"1571781926291-c477ebfd024b",bot:"1608248543803-ba4f8c70ae0b",h1:"1522338242992-e1a54906a8da",h2:"1527799820374-dcf8d9d4a388",p1:"1541643600914-78b084683601",p2:"1594035910387-fea47794261f",
+/* Haircare images */
+hc1:"1550159793-0693d1e81478",   /* Argan Repair Hair Oil */
+hc2:"1751908756910-d30f704a3903",   /* Silk Smooth Shampoo */
+hc3:"1732861612244-5704d12e9397",   /* Deep Nourish Hair Mask */
+hc4:"1758544518111-53274094598e",   /* Leave-In Conditioner Mist */
+hc5:"1642005801149-b33da87c1175"};  /* Scalp Revive Hair Serum */
+/* REAL HAIRCARE PHOTOS
+   These are photographic Unsplash image URLs, assigned by product type.
+   Internet access is required for remote photos to load. */
+const HC={
+  hc1:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80", // Hair oil / beauty bottle
+  hc2:"https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?auto=format&fit=crop&w=700&q=80", // Shampoo / haircare products
+  hc3:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80", // Hair mask / treatment
+  hc4:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80", // Conditioner / leave-in care
+  hc5:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"  // Hair serum / care bottle
+};
+const U=(k,w=500)=>HC[k]||`https://images.unsplash.com/photo-${IM[k]}?auto=format&fit=crop&w=${w}&q=70`;
+// [brand,name,cat,img,price,mrp,rating,reviews,flag(b=best,n=new),tags]  (sample demo data)
+const D=[
+["Rosette","Velvet Matte Lipstick - Petal Rose","makeup","lip",499,799,4.6,"2.1k","b","lipstick rose"],
+["Dewdrop Lab","Vitamin C Glow Serum, 30ml","skincare","ser",699,1100,4.5,"1.8k","b","glow vitamin c"],
+["Aurelle","Silk Blush Duo, Peach Bloom","makeup","face",599,900,4.4,"960","b","blush"],
+["Maison Rouge","Eau de Parfum - Midnight Rose, 50ml","fragrance","p1",1499,2400,4.7,"3.2k","b","perfume rose"],
+["Petal & Co","Pro Blending Brush Set, 6 pcs","makeup","eye",899,1500,4.3,"740","b","brush eye"],
+["Silken","Hyaluronic Water Cream, 50g","skincare","cr",549,850,4.5,"1.4k","b","hydration hyaluronic"],
+["Lumière","Argan Repair Hair Oil, 100ml","haircare","hc1",449,700,4.4,"1.1k","b","hair oil"],
+["Rosette","Rosewood 12-Shade Eyeshadow Palette","makeup","pal",999,1600,4.6,"1.9k","b","eyeshadow eye"],
+["Rosette","Creme Lipstick - Coral Kiss","makeup","lip",449,700,4.5,"880","","lipstick"],
+["Petal & Co","Volume Lift Mascara, Black","makeup","eye",349,550,4.4,"1.0k","","mascara eye"],
+["Dewdrop Lab","Niacinamide 10% Clarity Serum","skincare","ser",599,950,4.5,"2.4k","","acne niacinamide oil"],
+["Silken","Overnight Repair Cream, 50g","skincare","cr",749,1200,4.4,"870","","antiage night cream"],
+["Velvet Bloom","Rose Water Gentle Cleanser","skincare","bot",299,450,4.3,"1.2k","","hydration rose cleanser"],
+["Dewdrop Lab","Invisible Sunscreen SPF 50","skincare","ser",499,750,4.6,"3.0k","","sun sunscreen"],
+["Lumière","Silk Smooth Shampoo, 250ml","haircare","hc2",349,500,4.3,"940","","hair shampoo"],
+["Petal & Co","Deep Nourish Hair Mask, 200g","haircare","hc3",549,800,4.5,"780","","hair mask"],
+["Velvet Bloom","Leave-In Conditioner Mist","haircare","hc4",399,600,4.2,"510","","hair conditioner"],
+["Maison Rouge","Peony Dusk Eau de Parfum, 30ml","fragrance","p1",1199,1900,4.6,"1.5k","","perfume floral"],
+["Aurelle","Golden Amber Perfume, 50ml","fragrance","p2",1599,2500,4.5,"920","","perfume amber"],
+["Velvet Bloom","Fresh Petal Body Mist, 150ml","fragrance","p1",399,600,4.2,"1.1k","","mist rose"],
+["Rosette","Glaze Lip Gloss Trio","makeup","pal",649,900,4.4,"120","n","gloss lips"],
+["Dewdrop Lab","Peptide Firming Serum, 30ml","skincare","bot",849,1300,4.5,"85","n","antiage peptide"],
+["Lumière","Scalp Revive Hair Serum","haircare","hc5",599,850,4.3,"64","n","hair fall serum"],
+["Maison Rouge","Velvet Oud Eau de Parfum, 50ml","fragrance","p2",1799,2600,4.6,"97","n","perfume oud"]
+].map((a,i)=>({id:i+1,brand:a[0],name:a[1],cat:a[2],img:a[3],price:a[4],mrp:a[5],r:a[6],rev:a[7],f:a[8],t:a[9]}));
+const INFO={makeup:["Long-wearing, comfortable formula","Rich colour payoff","Dermatologically tested (demo)"],skincare:["Lightweight, fast-absorbing texture","Suitable for most skin types","Fragrance-light formula (demo)"],haircare:["Nourishes from root to tip","Leaves hair soft and shiny","Free from harsh sulphates (demo)"],fragrance:["Long-lasting scent","Notes of florals and warm woods","Gift-ready packaging (demo)"]};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rs=n=>"₹"+n.toLocaleString("en-IN"),off=p=>Math.round((1-p.price/p.mrp)*100);
+const bag={},wish=new Set(),FREE=699,S={cat:"all",q:"",sort:"pop"};
+const CATN={all:"Shop All",makeup:"Makeup",skincare:"Skincare",haircare:"Haircare",fragrance:"Fragrance"};
+
+const card=(p,isNew)=>{const w=wish.has(p.id);return `<article class="card">
+${isNew?'<span class="tag">New</span>':""}<button type="button" class="wish${w?" on":""}" data-act="wish" data-id="${p.id}" aria-label="Toggle wishlist">${w?"♥":"♡"}</button>
+<a href="#/product/${p.id}"><img src="${U(p.img)}" alt="${p.name} by ${p.brand}" loading="lazy"></a><p class="brand">${p.brand}</p><h3><a href="#/product/${p.id}">${p.name}</a></h3>
+<p class="rate">★ ${p.r} <small>(${p.rev})</small></p><p class="price"><b>${rs(p.price)}</b> <s>${rs(p.mrp)}</s> <em>${off(p)}% off</em></p>
+<button type="button" class="add" data-act="add" data-id="${p.id}">Add to Bag</button></article>`};
+const list=(a,empty)=>a.length?a.map(p=>card(p)).join(""):`<p class="empty">${empty}</p>`;
+
+$$("[data-l]").forEach(el=>{const k=el.dataset.l;
+  el.innerHTML=D.filter(p=>k==="b"?p.f==="b":k==="n"?p.f==="n":p.cat===k&&p.f!=="n").map(p=>card(p,k==="n")).join("")});
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1700)}
+
+function renderBag(){
+  let n=0,tot=0;const ids=Object.keys(bag);
+  $("#bi").innerHTML=ids.length?ids.map(id=>{const p=D[id-1],q=bag[id];n+=q;tot+=q*p.price;
+    return `<div class="item" data-id="${id}"><img src="${U(p.img,120)}" alt="${p.name}"><div><strong>${p.name}</strong>
+    <div class="qty"><button type="button" data-d="-1" aria-label="Decrease">−</button><span>${q}</span><button type="button" data-d="1" aria-label="Increase">+</button></div></div><b>${rs(p.price*q)}</b></div>`}).join(""):"<p>Your bag is empty. Add something lovely!</p>";
+  $("#bc").textContent=n;$("#wc").textContent=wish.size;$("#bt").textContent=rs(tot);
+  $("#pg").style.width=Math.min(100,tot/FREE*100)+"%";
+  $("#shipTxt").textContent=tot>=FREE?"🎉 You unlocked free shipping!":tot?`Add ${rs(FREE-tot)} more for free shipping`:`Free shipping on orders above ${rs(FREE)}`;
+}
+const drawer=o=>{$("#dr").classList.toggle("open",o);$("#dr").setAttribute("aria-hidden",String(!o));$("#ov").hidden=!o};
+
+function renderShop(){
+  let a=D.filter(p=>(S.cat==="all"||p.cat===S.cat)&&(!S.q||(p.brand+" "+p.name+" "+p.cat+" "+p.t).toLowerCase().includes(S.q)));
+  const s={lo:(x,y)=>x.price-y.price,hi:(x,y)=>y.price-x.price,rt:(x,y)=>y.r-x.r,dc:(x,y)=>off(y)-off(x),pop:(x,y)=>(y.f==="b")-(x.f==="b")||y.r-x.r}[S.sort];
+  a=[...a].sort(s);
+  $("#shopTitle").textContent=S.q?`Results for “${S.q}”`:CATN[S.cat];
+  $("#shopCnt").textContent=`${a.length} product${a.length===1?"":"s"}`;
+  $("#shopGrid").innerHTML=list(a,"No products match. Try another search or category.");
+  $$("#catChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===S.cat));
+}
+function renderProduct(id){
+  const p=D[id-1];if(!p){location.hash="#/shop/all";return}
+  const w=wish.has(p.id);
+  $("#prod").innerHTML=`<p class="crumb"><a href="#/home">Home</a> / <a href="#/shop/${p.cat}">${CATN[p.cat]}</a> / ${p.name}</p>
+  <div class="pd"><img src="${U(p.img,900)}" alt="${p.name} by ${p.brand}"><div><p class="brand">${p.brand}</p><h1>${p.name}</h1>
+  <p class="rate">★ ${p.r} <small>(${p.rev} ratings)</small></p><p class="price"><b>${rs(p.price)}</b> <s>${rs(p.mrp)}</s> <em>${off(p)}% off</em></p>
+  <p style="color:#5b4a52">A demo ${p.cat} favourite from ${p.brand}. All details on this page are sample content.</p>
+  <ul>${INFO[p.cat].map(x=>`<li>${x}</li>`).join("")}</ul>
+  <div class="btns"><button type="button" class="btn" data-act="add" data-id="${p.id}">Add to Bag</button>
+  <button type="button" class="btn ghost" data-act="wish" data-id="${p.id}" data-long="1">${w?"♥ Saved":"♡ Wishlist"}</button></div></div></div>
+  <div class="ttl" style="margin-top:40px"><h2>You May Also Like</h2></div><div class="row">${D.filter(x=>x.cat===p.cat&&x.id!==p.id).map(x=>card(x)).join("")}</div>`;
+}
+function renderWish(){const a=D.filter(p=>wish.has(p.id));$("#wishGrid").innerHTML=list(a,"Your wishlist is empty. Tap ♡ on any product to save it.")}
+function renderBrands(){const m={};D.forEach(p=>m[p.brand]=(m[p.brand]||0)+1);
+  $("#brandGrid").innerHTML=Object.entries(m).map(([b,n])=>`<a class="bt" href="#/shop/all" data-q="${b.toLowerCase()}"><i>${b[0]}</i><b>${b}</b><small>${n} products</small></a>`).join("")}
+function renderOffers(){$("#offerGrid").innerHTML=list(D.filter(p=>off(p)>=37).sort((a,b)=>off(b)-off(a)),"No deals right now.")}
+
+const PAGES=["home","shop","product","wishlist","brands","offers","about","contact","login"],TITLES={home:"Home",shop:"Shop",product:"Product",wishlist:"Wishlist",brands:"Brands",offers:"Offers",about:"About",contact:"Contact",login:"My Account"};
+function route(){
+  let [name,arg]=(location.hash.replace(/^#\/?/,"")||"home").split("/");
+  if(name==="news"){$("#news").scrollIntoView();return}
+  if(!PAGES.includes(name)){name="home"}
+  if(name==="shop"){S.cat=CATN[arg]?arg:"all";renderShop()}
+  if(name==="product")renderProduct(+arg);
+  if(name==="wishlist")renderWish();if(name==="brands")renderBrands();if(name==="offers")renderOffers();
+  $$(".page").forEach(p=>p.classList.toggle("on",p.dataset.page===name));
+  const cur=name+(name==="shop"?"/"+S.cat:"");
+  $$(".nav a").forEach(a=>a.classList.toggle("act",a.dataset.p===cur));
+  document.title=TITLES[name]+" | Blushora Beauty";window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+function go(h){if(location.hash==="#/"+h)route();else location.hash="#/"+h}
+
+document.addEventListener("click",e=>{
+  const t=e.target,b=t.closest("[data-act]"),a=t.closest("a[href^='#/'],[data-go]");
+  if(b){const id=+b.dataset.id,act=b.dataset.act;
+    if(act==="add"){bag[id]=(bag[id]||0)+1;renderBag();toast("Added to bag")}
+    else{wish.has(id)?wish.delete(id):wish.add(id);
+      $$(`[data-act=wish][data-id="${id}"]`).forEach(w=>{const on=wish.has(id);w.classList.toggle("on",on);w.textContent=w.dataset.long?(on?"♥ Saved":"♡ Wishlist"):(on?"♥":"♡")});
+      renderBag();toast(wish.has(id)?"Saved to wishlist":"Removed from wishlist");if($(".page.on").dataset.page==="wishlist")renderWish()}
+    return}
+  if(t.closest(".qty button")){const id=t.closest(".item").dataset.id;bag[id]+=+t.dataset.d;if(bag[id]<=0)delete bag[id];renderBag();return}
+  if(t.closest(".ob")){drawer(true);return}
+  if(t.closest("#cb")||t===$("#ov")){drawer(false);return}
+  if(t.closest("#co")){toast("Demo only: no real checkout");return}
+  const cp=t.closest("[data-copy]");if(cp){try{navigator.clipboard.writeText(cp.dataset.copy)}catch(_){}toast("Code "+cp.dataset.copy+" copied (demo)");return}
+  const tab=t.closest("[data-tab]");if(tab){const up=tab.dataset.tab==="up";$$("[data-tab]").forEach(x=>x.classList.toggle("on",x===tab));$("#nm").hidden=!up;$("#lb").textContent=up?"Create Account":"Login";$("#lmsg").textContent="";return}
+  if(a){const q=a.dataset.q;S.q=q||"";if(!q)$("#q").value="";else $("#q").value=q;
+    if(a.dataset.go){e.preventDefault();go(a.dataset.go)}
+    else if(a.getAttribute("href")==="#/shop/all"||a.getAttribute("href").startsWith("#/shop")){if(location.hash===a.getAttribute("href")){e.preventDefault();route()}}}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false)});
+
+$("#sf").addEventListener("submit",e=>{e.preventDefault();S.q=$("#q").value.trim().toLowerCase();go("shop/all")});
+$("#sort").addEventListener("change",e=>{S.sort=e.target.value;renderShop()});
+
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function say(el,ok,m){el.className="msg "+(ok?"ok":"bad");el.textContent=m}
+$("#nf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("#em").value.trim(),ok=okMail(v);
+  if(!ok){
+    say($("#nmsg"),false,"Please enter a valid email address.");
+    return;
+  }
+  // Frontend-only demo registration: no email is sent to a server.
+  let registered=[];
+  try{registered=JSON.parse(localStorage.getItem("blushoraSubscribers")||"[]")}catch(_){}
+  if(registered.includes(v.toLowerCase())){
+    say($("#nmsg"),true,"You are already registered successfully! Thank you for being part of the Bloom Club.");
+  }else{
+    registered.push(v.toLowerCase());
+    try{localStorage.setItem("blushoraSubscribers",JSON.stringify(registered))}catch(_){}
+    say($("#nmsg"),true,"Registered successfully! Thank you for subscribing to the Blushora Bloom Club. 🌸");
+  }
+  $("#em").value="";
+});
+$("#cf").addEventListener("submit",e=>{e.preventDefault();const n=$("#cn").value.trim(),m=$("#cm").value.trim(),ok=n&&okMail($("#ce").value.trim())&&m;
+  say($("#cmsg"),ok,ok?"Thanks "+n+"! Your message was received (demo only).":"Please fill in your name, a valid email and a message.");if(ok)e.target.reset()});
+
+/* LOGIN / REGISTER: after Gmail/email + password, show "Login successful" panel */
+function showLogin(on,title,who){
+  $("#lok").hidden=!on;$("#lf").hidden=on;$(".tabs").hidden=on;
+  if(on){$("#lh").textContent=title;$("#lwho").textContent=who}
+}
+$("#lf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const up=!$("#nm").hidden,mail=$("#le").value.trim(),
+        ok=okMail(mail)&&$("#lp").value.length>=6&&(!up||$("#ln").value.trim());
+  if(!ok){say($("#lmsg"),false,"Enter a valid email, a password of 6+ characters"+(up?" and your name.":"."));return}
+  const name=up?$("#ln").value.trim():mail.split("@")[0];
+  say($("#lmsg"),true,"");
+  showLogin(true,up?"Registration successful!":"Login successful!","Welcome, "+name+" ("+mail+")");
+  $("#acl").textContent="Hi, "+name.split(" ")[0];
+  toast(up?"Registration successful":"Login successful");
+  e.target.reset();
+});
+$("#lout").addEventListener("click",()=>{
+  showLogin(false);$("#acl").textContent="Account";$("#lmsg").textContent="";toast("Logged out");
+});
+
+$("#hcCat").src=U("hc2");
+renderBag();route();
+</script>
+</body>
+</html>
